@@ -1,6 +1,4 @@
-from functools import reduce
 from download_inputs import load_inputs
-from collections import defaultdict
 
 order = dict(zip("roygbv", range(6)))
 program = load_inputs(2).strip()
@@ -19,14 +17,15 @@ print(total_dist)
 colors_used = set(program)
 l = len(program)
 rearranged_dist = (l - len(colors_used) + 1) * 6
-s = "r"
-colors_used.remove(s)
-while colors_used:
-    distances = {c : get_dist(s, c) for c in colors_used}
-    next = max(distances, key=lambda x: distances[x])
-    rearranged_dist += distances[next]
-    colors_used.remove(next)
-    s = next
+
+new_order = ("oygbv"[::-1])
+curr = 5
+for o in new_order:
+    if o in colors_used:
+        rearranged_dist += curr
+        curr = 5
+    else:
+        curr -= 1
 
 print(rearranged_dist)
 
