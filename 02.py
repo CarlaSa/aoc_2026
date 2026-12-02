@@ -14,10 +14,10 @@ for next_order in program:
 
 print(total_dist)
 
+# old version
 colors_used = set(program)
 l = len(program)
 rearranged_dist = (l - len(colors_used) + 1) * 6
-
 new_order = ("oygbv"[::-1])
 curr = 5
 for o in new_order:
@@ -26,7 +26,9 @@ for o in new_order:
         curr = 5
     else:
         curr -= 1
-
 print(rearranged_dist)
 
 
+# new version
+rearranged_dist = (len(program) - len(set(program)) + 1) * 6 + sum(5 if c in program else -1 for c in 'vbgyo')
+print(rearranged_dist)
