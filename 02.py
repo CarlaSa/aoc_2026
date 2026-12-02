@@ -30,5 +30,7 @@ print(rearranged_dist)
 
 
 # new version
-rearranged_dist = (len(program) - len(set(program)) + 1) * 6 + sum(5 if c in program else -1 for c in 'vbgyo')
+dist = [5 if c in program else -1 for c in 'vbgyo']
+dist = dist[:dist[::-1].index(5) + 1]
+rearranged_dist = (len(program) - len(set(program)) + 1) * 6 + sum(dist)
 print(rearranged_dist)
