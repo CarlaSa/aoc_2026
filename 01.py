@@ -1,6 +1,5 @@
 from functools import reduce
 from download_inputs import load_inputs
-from collections import defaultdict
 
 
 ids = [int(id) for id in load_inputs(1).split("\n") if id]
